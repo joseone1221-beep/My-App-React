@@ -1,4 +1,4 @@
-# My App React
+# Portafolio profesional | José Raúl Miranda
 ## 📸 Vista previa
 
 <p align="center">
@@ -19,7 +19,7 @@ Esta es una aplicación que muestra un currículum interactivo y moderno. Está 
 
 ## 🚀 Cómo ejecutar
 
-1. `git clone https://github.com/joseone1221-beep/My-App-React.git`
+1. `git clone https://github.com/joseone1221-beep/My-App-React.git "Portafolio profesional"`
 2. `npm install`
 3. `npm start`
 
@@ -41,13 +41,13 @@ Make sure you have the following installed on your machine:
 1. Clone the repository:
 
    ```
-   git clone <repository-url>
+   git clone <repository-url> "Portafolio profesional"
    ```
 
 2. Navigate into the project directory:
 
    ```
-   cd my-react-app
+   cd "Portafolio profesional"
    ```
 
 3. Install the dependencies:

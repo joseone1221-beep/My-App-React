@@ -1,12 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { FaGlobe } from 'react-icons/fa';
 import './App.css';
 import Home from './components/Home';
 import About from './components/About';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
+import translations from './translations';
 
 function App() {
   const [section, setSection] = useState('home');
+  const [language, setLanguage] = useState('es');
+  const content = translations[language];
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = content.documentTitle;
+  }, [content.documentTitle, language]);
 
   const handleSectionChange = (newSection) => {
     setSection(newSection);
@@ -15,19 +24,19 @@ function App() {
 
   const renderSection = () => {
     switch (section) {
-      case 'home': return <Home handleSectionChange={handleSectionChange} />;
-      case 'about': return <About />;
-      case 'projects': return <Projects />;
-      case 'contact': return <Contact />;
-      default: return <Home handleSectionChange={handleSectionChange} />;
+      case 'home': return <Home handleSectionChange={handleSectionChange} language={language} />;
+      case 'about': return <About language={language} />;
+      case 'projects': return <Projects language={language} />;
+      case 'contact': return <Contact language={language} />;
+      default: return <Home handleSectionChange={handleSectionChange} language={language} />;
     }
   };
 
   const navItems = [
-    { id: 'home', label: 'Inicio', icon: 'home-outline' },
-    { id: 'about', label: 'Sobre mí', icon: 'person-outline' },
-    { id: 'projects', label: 'Proyectos', icon: 'folder-outline' },
-    { id: 'contact', label: 'Contacto', icon: 'mail-outline' }
+    { id: 'home', label: content.navigation.home, icon: 'home-outline' },
+    { id: 'about', label: content.navigation.about, icon: 'person-outline' },
+    { id: 'projects', label: content.navigation.projects, icon: 'folder-outline' },
+    { id: 'contact', label: content.navigation.contact, icon: 'mail-outline' }
   ];
 
   return (
@@ -64,6 +73,18 @@ function App() {
           <div className="indicator"></div>
         </ul>
       </div>
+
+      <button
+        className="language-toggle"
+        type="button"
+        onClick={() => setLanguage(current => current === 'es' ? 'en' : 'es')}
+        aria-label={content.languageButtonLabel}
+        aria-pressed={language === 'en'}
+        title={content.languageButtonLabel}
+      >
+        <FaGlobe aria-hidden="true" focusable="false" />
+        <span>{content.languageButton}</span>
+      </button>
 
       {/* CONTENIDO */}
       <main className="main-layout">

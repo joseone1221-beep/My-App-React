@@ -1,17 +1,19 @@
 import React from 'react';
 import './Projects.css';
+import translations from '../translations';
 
-export default function Projects() {
+export default function Projects({ language }) {
+  const content = translations[language].projects;
+
   return (
     <section id="projects">
       <div className="projects-container">
 
         {/* HEADER */}
         <header className="projects-header">
-          <h2>Mis Proyectos</h2>
+          <h2>{content.title}</h2>
           <p>
-            Una selección de trabajos que demuestran mis habilidades técnicas
-            y mi enfoque profesional.
+            {content.introduction}
           </p>
         </header>
 
@@ -28,22 +30,16 @@ export default function Projects() {
               </div>
               <div>
                 <h3>LifeOS</h3>
-                <span>Sistema Operativo Personal · Frontend Architecture</span>
+                <span>{content.lifeOs.subtitle}</span>
               </div>
             </div>
 
             <p className="project-description">
-              Plataforma de organización de vida diseñada como un sistema operativo personal.
-              Permite gestionar proyectos, tareas y áreas de vida desde una arquitectura
-              modular, preparada para colaboración en tiempo real e integraciones externas.
+              {content.lifeOs.description}
             </p>
 
             <div className="project-tags">
-              <span className="project-tag">React 18</span>
-              <span className="project-tag">Vite</span>
-              <span className="project-tag">Tailwind CSS</span>
-              <span className="project-tag">Arquitectura Modular</span>
-              <span className="project-tag">Responsive Design</span>
+              {content.lifeOs.tags.map(tag => <span className="project-tag" key={tag}>{tag}</span>)}
             </div>
 
             <a
@@ -52,7 +48,7 @@ export default function Projects() {
               rel="noopener noreferrer"
               className="project-link"
             >
-              Ver código
+              {content.codeLink}
             </a>
           </article>
 
@@ -65,23 +61,17 @@ export default function Projects() {
                 </svg>
               </div>
               <div>
-                <h3>Plataforma DGT</h3>
-                <span>Gestión Tecnológica Universitaria · Frontend</span>
+                <h3>{content.dgt.title}</h3>
+                <span>{content.dgt.subtitle}</span>
               </div>
             </div>
 
             <p className="project-description">
-              Plataforma web para la Dirección de Gestión Tecnológica de una universidad.
-              Permite encuestas, préstamos de equipos, noticias y notificaciones,
-              con panel administrativo y experiencia de usuario optimizada.
+              {content.dgt.description}
             </p>
 
             <div className="project-tags">
-              <span className="project-tag">React</span>
-              <span className="project-tag">CSS Personalizado</span>
-              <span className="project-tag">localStorage</span>
-              <span className="project-tag">Internacionalización</span>
-              <span className="project-tag">Boxicons</span>
+              {content.dgt.tags.map(tag => <span className="project-tag" key={tag}>{tag}</span>)}
             </div>
 
             <a
@@ -90,7 +80,7 @@ export default function Projects() {
               rel="noopener noreferrer"
               className="project-link"
             >
-              Ver código
+              {content.codeLink}
             </a>
           </article>
 
@@ -98,10 +88,9 @@ export default function Projects() {
 
         {/* CTA */}
         <div className="projects-cta">
-          <h3>¿Quieres ver más proyectos?</h3>
+          <h3>{content.moreTitle}</h3>
           <p>
-            Tengo más proyectos en desarrollo y finalizados.
-            Visita mi perfil de GitHub para conocerlos todos.
+            {content.moreDescription}
           </p>
 
           <a
@@ -110,7 +99,7 @@ export default function Projects() {
             rel="noopener noreferrer"
             className="project-link"
           >
-            Ver perfil completo
+            {content.profileLink}
           </a>
         </div>
 

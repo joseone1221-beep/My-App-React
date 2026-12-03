@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import './Home.css';
+import translations from '../translations';
 
-export default function About() {
+export default function About({ language }) {
   const [focused, setFocused] = useState(null);
+  const content = translations[language].about;
 
   return (
     <>
@@ -14,32 +16,25 @@ export default function About() {
           onMouseEnter={() => setFocused('main')}
           onMouseLeave={() => setFocused(null)}
         >
-          <h1 className="home-title">Sobre mí</h1>
+          <h1 className="home-title">{content.title}</h1>
           <p className="home-subtitle">
-            Mi experiencia, enfoque y valores
+            {content.subtitle}
           </p>
 
           <section className="home-section">
-            <h2 className="home-section-title">Mi historia</h2>
+            <h2 className="home-section-title">{content.storyTitle}</h2>
             <p className="home-text">
-              Soy un desarrollador con enfoque principal en Frontend,
-              apasionado por crear soluciones web eficientes y atractivas.
-              Me especializo en transformar ideas en productos funcionales,
-              manteniendo un equilibrio entre rendimiento, usabilidad y diseño.
+              {content.story[0]}
             </p>
             <p className="home-text">
-              Combino conocimientos técnicos sólidos con habilidades de diseño
-              para crear experiencias digitales claras y efectivas.
+              {content.story[1]}
             </p>
           </section>
 
           <section className="home-section">
-            <h3 className="home-section-title">Mi enfoque de trabajo</h3>
+            <h3 className="home-section-title">{content.technicalExperienceTitle}</h3>
             <ul className="home-tech-list">
-              <li>Análisis y planificación</li>
-              <li>Prototipado en Figma</li>
-              <li>Desarrollo con React</li>
-              <li>Iteración continua</li>
+              {content.technicalExperience.map(item => <li key={item}>{item}</li>)}
             </ul>
           </section>
         </article>
@@ -52,12 +47,9 @@ export default function About() {
             onMouseEnter={() => setFocused('values')}
             onMouseLeave={() => setFocused(null)}
           >
-            <h3 className="side-title">Valores</h3>
+            <h3 className="side-title">{content.strengthsTitle}</h3>
             <ul className="skills-list">
-              <li>Calidad</li>
-              <li>Innovación</li>
-              <li>Colaboración</li>
-              <li>Aprendizaje continuo</li>
+              {content.strengths.map(item => <li key={item}>{item}</li>)}
             </ul>
           </div>
 
@@ -66,13 +58,9 @@ export default function About() {
             onMouseEnter={() => setFocused('skills')}
             onMouseLeave={() => setFocused(null)}
           >
-            <h3 className="side-title">Habilidades</h3>
+            <h3 className="side-title">{content.technicalSkillsTitle}</h3>
             <ul className="skills-list">
-              <li>React & JavaScript</li>
-              <li>Python & Django</li>
-              <li>PostgreSQL / MongoDB</li>
-              <li>Figma / UI UX</li>
-              <li>Testing / QA</li>
+              {content.technicalSkills.map(item => <li key={item}>{item}</li>)}
             </ul>
           </div>
 

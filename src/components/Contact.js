@@ -1,15 +1,19 @@
 import React from 'react';
 import './Contact.css';
+import { FaDownload } from "react-icons/fa";
+import translations from '../translations';
 
-export default function Contact() {
+export default function Contact({ language }) {
+  const content = translations[language].contact;
+
   return (
     <section id="contact">
       <div className="contact-container">
 
         {/* HEADER */}
         <header className="contact-header">
-          <h2>Contacto</h2>
-          <p>Conectemos y trabajemos juntos en tu próximo proyecto</p>
+          <h2>{content.title}</h2>
+          <p>{content.introduction}</p>
         </header>
 
         {/* GRID */}
@@ -17,61 +21,89 @@ export default function Contact() {
 
           {/* TARJETA INFO */}
           <div className="contact-card card-info">
-            <h3>Información de contacto</h3>
+            <h3>{content.informationTitle}</h3>
             <p>
-              Si deseas colaborar, conocer más sobre mi trabajo o tienes una propuesta profesional,
-              puedes ponerte en contacto a través de los medios que indico a continuación.
+              {content.information}
             </p>
+
             <div className="contact-item">
-              <h4>Correo electrónico</h4>
-              <a href="mailto:joseraulmiranda676@gmail.com">joseraulmiranda676@gmail.com</a>
+              <h4>{content.emailLabel}</h4>
+              <a href="mailto:joseone1221@gmail.com">
+                joseone1221@gmail.com
+              </a>
             </div>
+
             <div className="contact-item">
-              <h4>Teléfono / WhatsApp</h4>
+              <h4>{content.phoneLabel}</h4>
               <a
                 href="https://wa.me/5355957891"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                📱 Escríbeme por WhatsApp
+                📱 {content.whatsappLink}
               </a>
             </div>
+
             <div className="contact-item">
-              <h4>Redes profesionales</h4>
-              <a href="https://github.com/joseone1221-beep" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="https://linkedin.com/in/tu-perfil" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <h4>{content.networksTitle}</h4>
+              <a
+                href="https://github.com/joseone1221-beep"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub /
+              </a>
+              <a
+                href="https://linkedin.com/in/jos%C3%A9-ra%C3%BAl-miranda-62ab223a9"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
             </div>
 
             {/* BOTÓN PDF */}
             <div className="pdf-section">
               <a
-                href="/docs/Frontend_Developer.pdf"
-                download
+                href={`${process.env.PUBLIC_URL}/docs/José_Raúl_Miranda_CV.pdf`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="pdf-link"
               >
-                📄 Descargar CV
+                <FaDownload />
+                <div>
+                  <small>{content.cvLink}</small>
+                </div>
               </a>
             </div>
           </div>
-          
+
           {/* TARJETA TRABAJEMOS JUNTOS */}
           <div className="contact-card card-together">
-            <h3>¡Trabajemos juntos!</h3>
-            <p>Estoy abierto a nuevos retos, oportunidades y proyectos donde pueda aportar mis habilidades en diseño, desarrollo y UX/UI.</p>
+            <h3>{content.togetherTitle}</h3>
+            <p>
+              {content.together}
+            </p>
             <ul>
-              <li>• Desarrollo de interfaces modernas y responsivas</li>
-              <li>• Optimización de rendimiento y accesibilidad</li>
-              <li>• Arquitectura backend escalable</li>
-              <li>• Consultoría en UX/UI y diseño de producto</li>
+              {content.contributions.map(item => <li key={item}>• {item}</li>)}
             </ul>
-            <a href="mailto:joseraulmiranda676@gmail.com" className="contact-button">Enviar mensaje</a>
+            <a
+              href="mailto:joseone1221@gmail.com"
+              className="contact-button"
+            >
+              {content.sendMessage}
+            </a>
           </div>
 
           {/* TARJETA DISPONIBILIDAD */}
           <div className="contact-card card-availability">
-            <h3>Disponibilidad</h3>
-            <p>Actualmente disponible para proyectos freelance y colaboraciones a largo plazo.</p>
-            <p className="small">Horario de atención: Lunes a Viernes, 9:00 AM – 6:00 PM (GMT-4)</p>
+            <h3>{content.availabilityTitle}</h3>
+            <p>
+              {content.availability}
+            </p>
+            <p className="small">
+              {content.hours}
+            </p>
           </div>
 
         </div>

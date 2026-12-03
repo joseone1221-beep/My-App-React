@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import './Home.css';
+import translations from '../translations';
 
-export default function Home({ handleSectionChange }) {
+export default function Home({ handleSectionChange, language }) {
   const [focused, setFocused] = useState(null);
+  const content = translations[language].home;
 
   return (
     <>
@@ -20,32 +22,24 @@ export default function Home({ handleSectionChange }) {
           <header className="home-header">
             <h1 className="home-title">José Raúl Miranda</h1>
             <p className="home-subtitle">
-              Ingeniero en Ciencias Informáticas | Desarrollador Frontend
+              {content.role}
             </p>
             <p className="home-description">
-              Desarrollo interfaces modernas, funcionales y optimizadas,
-              enfocadas en brindar experiencias digitales intuitivas.
+              {content.description}
             </p>
           </header>
 
           <section className="home-section">
-            <h2 className="home-section-title">Presentación</h2>
+            <h2 className="home-section-title">{content.profileTitle}</h2>
             <p className="home-text">
-              Soy desarrollador especializado en Frontend, con sólidos
-              conocimientos en React, JavaScript y diseño de interfaces.
-              Combino habilidades técnicas y visuales para crear productos
-              web eficientes y escalables.
+              {content.profile}
             </p>
           </section>
 
           <section className="home-section">
-            <h3 className="home-section-title">Tecnologías que domino</h3>
+            <h3 className="home-section-title">{content.technologiesTitle}</h3>
             <ul className="home-tech-list">
-              <li>Frontend: React, JavaScript</li>
-              <li>Backend: Python, Django</li>
-              <li>Bases de datos</li>
-              <li>QA / Testing</li>
-              <li>Diseño UI/UX</li>
+              {content.technologies.map(item => <li key={item}>{item}</li>)}
             </ul>
           </section>
 
@@ -55,13 +49,13 @@ export default function Home({ handleSectionChange }) {
                 className="custom-btn"
                 onClick={() => handleSectionChange('projects')}
               >
-                Ver proyectos
+                {content.projectsButton}
               </button>
               <button
                 className="custom-btn"
                 onClick={() => handleSectionChange('about')}
               >
-                Sobre mí
+                {content.aboutButton}
               </button>
             </div>
           </footer>
@@ -76,7 +70,7 @@ export default function Home({ handleSectionChange }) {
             onMouseEnter={() => setFocused('stats')}
             onMouseLeave={() => setFocused(null)}
           >
-            <h3 className="side-title">Estadísticas</h3>
+            <h3 className="side-title">{content.statisticsTitle}</h3>
             <div className="stats-grid">
               <div className="stat-card">
                 <div className="stat-icon">
@@ -85,7 +79,7 @@ export default function Home({ handleSectionChange }) {
                   </svg>
                 </div>
                 <span className="stat-number">6</span>
-                <span className="stat-label">Proyectos</span>
+                <span className="stat-label">{content.projectsCount}</span>
               </div>
 
               <div className="stat-card">
@@ -95,8 +89,8 @@ export default function Home({ handleSectionChange }) {
                     <polyline points="12 6 12 12 16 14"></polyline>
                   </svg>
                 </div>
-                <span className="stat-number">2+</span>
-                <span className="stat-label">Años experiencia</span>
+                <span className="stat-number">2–3</span>
+                <span className="stat-label">{content.experience}</span>
               </div>
             </div>
           </div>
@@ -107,13 +101,13 @@ export default function Home({ handleSectionChange }) {
             onMouseEnter={() => setFocused('skills')}
             onMouseLeave={() => setFocused(null)}
           >
-            <h3 className="side-title">Skills</h3>
+            <h3 className="side-title">{content.strengthsTitle}</h3>
             <ul className="skills-list">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="#7494ec" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 2l2 7h7l-5.5 4 2 7-5.5-4-5.5 4 2-7L3 9h7z"/>
                 </svg>
-                React
+                {content.strengths[0]}
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="#7494ec" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -121,25 +115,25 @@ export default function Home({ handleSectionChange }) {
                   <line x1="12" y1="6" x2="12" y2="12"/>
                   <line x1="12" y1="12" x2="16" y2="14"/>
                 </svg>
-                JavaScript
+                {content.strengths[1]}
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="#7494ec" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M3 12h18"/>
                 </svg>
-                Python
+                {content.strengths[2]}
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="#7494ec" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 4h16v16H4z"/>
                 </svg>
-                Django
+                {content.strengths[3]}
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="#7494ec" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M12 2l2 7h7l-5.5 4 2 7-5.5-4-5.5 4 2-7L3 9h7z"/>
                 </svg>
-                Figma
+                {content.strengths[4]}
               </li>
             </ul>
           </div>
